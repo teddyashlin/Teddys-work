@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACS RPL Form – Teddy Ashlin Dsouza</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 10pt;
+      color: #000;
+      line-height: 1.45;
+      background: #e0e0e0;
+    }
+
+    /* ── Screen: show pages as cards ── */
+    @media screen {
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 18mm 22mm 22mm;
+        margin: 20px auto;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(0,0,0,.25);
+      }
+    }
+
+    /* ── Print: real A4 pages ── */
+    @media print {
+      body { background: #fff; }
+      .page {
+        width: 210mm;
+        padding: 15mm 20mm 18mm;
+        margin: 0;
+        page-break-after: always;
+        box-shadow: none;
+      }
+      .page:last-of-type { page-break-after: auto; }
+      .avoid-break { page-break-inside: avoid; }
+    }
+
+    /* ── ACS header ── */
+    .acs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+    .acs-logo {
+      width: 52px; height: 52px;
+      background: #1a3e8f;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 17pt;
+      font-weight: bold;
+      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+    .main-title { font-size: 15pt; font-weight: bold; }
+
+    /* ── Section headings ── */
+    h2 {
+      color: #c8003a;
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 16px 0 8px;
+      border-bottom: 1px solid #f0a0b0;
+      padding-bottom: 3px;
+    }
+    h3 {
+      color: #c8003a;
+      font-size: 10pt;
+      font-weight: bold;
+      margin: 12px 0 6px;
+    }
+    h4 { font-size: 10pt; font-weight: bold; margin: 10px 0 5px; }
+
+    /* ── Form tables ── */
+    table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+    td, th {
+      border: 1px solid #b0b0b0;
+      padding: 4px 7px;
+      vertical-align: top;
+      font-size: 9.5pt;
+    }
+    td.lbl { font-weight: bold; background: #fff; width: 38%; }
+    td.lbl-sm { font-weight: bold; background: #fff; width: 25%; }
+    th.col-hdr { background: #f4c0c0; font-weight: bold; text-align: left; }
+
+    /* ── Response text boxes ── */
+    .rbox {
+      border: 1px solid #b0b0b0;
+      padding: 8px 10px;
+      margin: 4px 0 8px;
+      font-size: 9.5pt;
+      line-height: 1.55;
+    }
+    .rbox p { margin-bottom: 7px; }
+    .rbox p:last-child { margin-bottom: 0; }
+    .rbox ul { margin: 4px 0 7px 18px; }
+    .rbox li { margin-bottom: 3px; }
+    .rbox strong { font-weight: bold; }
+
+    /* ── Ethics block ── */
+    .ethics-box {
+      border: 1px solid #b0b0b0;
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 9pt;
+      line-height: 1.6;
+    }
+    .ethics-box p { margin-bottom: 7px; }
+    .ethics-box p:last-child { margin-bottom: 0; }
+
+    /* ── Checkbox display ── */
+    .cb-yes::before { content: "☑ Yes"; font-weight: bold; margin-right: 16px; }
+    .cb-no::before  { content: "☐ No"; }
+
+    /* ── Page footer ── */
+    .pfoot {
+      border-top: 1px solid #888;
+      padding-top: 4px;
+      margin-top: 18px;
+      font-size: 7.5pt;
+      color: #666;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .note { font-size: 8.5pt; font-style: italic; margin: 4px 0 8px; }
+    .bold-note { font-weight: bold; font-size: 9.5pt; margin: 8px 0; }
+    .q { font-weight: bold; margin: 10px 0 4px; font-size: 9.5pt; }
+    p.intro { font-size: 9.5pt; margin-bottom: 7px; }
+    .section-intro { margin-bottom: 12px; }
+    .subsection-title { font-weight: bold; font-size: 10pt; color: #c8003a; margin: 12px 0 6px; }
+    .completing-head { color: #c8003a; font-weight: bold; font-size: 10pt; margin: 10px 0 6px; }
+    ol.inst { margin-left: 20px; margin-bottom: 10px; }
+    ol.inst li { margin-bottom: 4px; font-size: 9.5pt; }
+    ul.sections { margin-left: 18px; margin-bottom: 8px; }
+    ul.sections li { font-weight: bold; margin-bottom: 3px; font-size: 9.5pt; }
+    ul.plain { margin-left: 18px; margin-bottom: 8px; }
+    ul.plain li { margin-bottom: 3px; font-size: 9.5pt; }
+    .sep { border: none; border-top: 1px solid #ccc; margin: 12px 0; }
+    .center { text-align: center; font-weight: bold; margin: 10px 0; }
+    .proj-subtitle { font-weight: bold; text-decoration: underline; font-size: 10pt; margin: 14px 0 6px; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 1  –  Cover + Section 1: Applicant Details
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div>
+      <div class="main-title">ACS Recognition of Prior Learning (RPL) Form</div>
+    </div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <div class="completing-head">COMPLETING THE FORM</div>
+  <p class="intro">As part of ACS's Recognition of Prior Learning application pathway, applicants must:</p>
+  <ol class="inst">
+    <li>Fill and complete the <strong>Recognition of Prior Learning (RPL) Form</strong> in its entirety.</li>
+    <li>Convert the completed RPL Form into a PDF document (i.e., "Save as Adobe PDF"). <strong>Note:</strong> Scanned versions of the form will not be accepted.</li>
+    <li>Save the file including your Application Number and Name in the file name (e.g., "ACS-0312235 Jane Doe RPL").</li>
+    <li>Upload the Form PDF from Step 3 into the ACS Skills Assessment Application.</li>
+  </ol>
+  <p class="intro">Applicants must complete the following sections in their entirety:</p>
+  <ul class="sections">
+    <li>Applicant Details &amp; Ethical Conduct</li>
+    <li>Non-IT Tertiary Qualifications</li>
+    <li>Professionalism and Body of Knowledge</li>
+    <li>RPL Project Reports (two required)</li>
+  </ul>
+
+  <!-- Section 1 -->
+  <h2>1. &nbsp;Applicant Details &amp; Ethical Conduct</h2>
+
+  <table>
+    <tr><td class="lbl">Applicant Full Name</td><td>Teddy Ashlin Dsouza</td></tr>
+    <tr><td class="lbl">Applicant Email Address</td><td>teddyashlin007@gmail.com</td></tr>
+    <tr><td class="lbl">Applicant Date of Birth</td><td>31/10/1992</td></tr>
+    <tr><td class="lbl">LinkedIn Profile URL (if any)</td><td>linkedin.com/in/teddyashlin</td></tr>
+    <tr><td class="lbl">Professional Portfolio URL (if any)</td><td>&nbsp;</td></tr>
+  </table>
+
+  <div class="ethics-box">
+    <p>In lodging my RPL Form, I acknowledge that I have read and understood the <strong>ACS MSA Service Agreement</strong>. I understand that I must abide by the <strong>ACS Code of Professional Conduct</strong> and the <strong>ACS Code of Professional Ethics</strong>.</p>
+    <p>I confirm that the contents of this form are my original submission and no part of it has been copied from any other source except where due acknowledgement is made. I confirm that the submitted explanation of my knowledge and projects truthfully and accurately describe me and my personal involvement in the projects. Furthermore, this submission has not been previously submitted for this or any other application.</p>
+    <p>In submitting this form as part of an ACS Migration Skills Assessment application, I give ACS permission to retain, compare, copy, and archive for the purposes of detecting plagiarism and/or review by external assessors. I am aware that plagiarism or misrepresentation will automatically invalidate this application, will jeopardise any future applications, and may be reported to the Australian Department of Home Affairs.</p>
+  </div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 1</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 2  –  Section 2: Non-IT Tertiary Qualifications
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <h2>2. &nbsp;Non-IT Tertiary Qualifications</h2>
+  <p class="intro">Please complete the following information regarding your non-IT Tertiary Qualification/s.</p>
+
+  <table style="margin-bottom:10px;">
+    <tr>
+      <td style="font-weight:bold;background:#fff;">Have you completed a non-IT tertiary qualification<br>(e.g., bachelor's degree or higher)?</td>
+      <td style="width:35%;"><span class="cb-yes"></span><span class="cb-no"></span></td>
+    </tr>
+  </table>
+
+  <p class="intro"><strong>If you selected "Yes,"</strong> provide the details for up to two <strong>non-IT tertiary qualifications</strong> below:</p>
+
+  <div class="subsection-title">Non-IT Qualification #1</div>
+  <table>
+    <tr><td class="lbl">Name of Degree or Award</td><td>Master of Business Administration (MBA)</td></tr>
+    <tr><td class="lbl">University or Institution Name</td><td>Bharathiar University</td></tr>
+    <tr><td class="lbl">Country of Study</td><td>India</td></tr>
+    <tr><td class="lbl">Normal Duration (years/semesters)</td><td>2 Years</td></tr>
+    <tr><td class="lbl">Completion Date</td><td>2021</td></tr>
+  </table>
+
+  <div class="subsection-title">Non-IT Qualification #2</div>
+  <table>
+    <tr><td class="lbl">Name of Degree or Award</td><td>Bachelor of Commerce (B.Com)</td></tr>
+    <tr><td class="lbl">University or Institution Name</td><td>Mahatma Gandhi University</td></tr>
+    <tr><td class="lbl">Country of Study</td><td>India</td></tr>
+    <tr><td class="lbl">Normal Duration (years/semesters)</td><td>3 Years</td></tr>
+    <tr><td class="lbl">Completion Date</td><td>2017</td></tr>
+  </table>
+
+  <p class="note"><strong>Note:</strong> The above qualifications will not be assessed by ACS. An assessor may only use these qualifications as a reference point to support your professional history, skill development, and career progression when reviewing your application.</p>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 2</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 3  –  Section 3: Professionalism (Part A – Professionalism in ICT)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <h2>3. &nbsp;Professionalism and Body of Knowledge</h2>
+  <p class="intro">Section 3 will be assessed based on the following document: <em>The ICT Profession, Professionals and the ACS Body of ICT Knowledge (CBoK)</em>. Please ensure that you have read and understood the "CBoK."</p>
+
+  <div class="bold-note">Hallmarks of an ICT Professional and their Topic Areas</div>
+  <p class="intro">To complete this section, you must select two topic areas (lettered) from each hallmark below. A total of four topics will be discussed in this section.</p>
+
+  <table style="margin-bottom:10px;">
+    <tr>
+      <td style="width:50%;vertical-align:top;border:none;padding-right:10px;">
+        <strong>Professionalism as it applies in ICT</strong>
+        <ul class="plain" style="margin-top:4px;">
+          <li>a. Professional ICT Ethics</li>
+          <li>b. Impact of ICT</li>
+          <li>c. Working Individually and in ICT development teams</li>
+          <li>d. Professional Communication</li>
+          <li>e. The Professional ICT Practitioner</li>
+        </ul>
+      </td>
+      <td style="width:50%;vertical-align:top;border:none;">
+        <strong>Core ICT Knowledge</strong>
+        <ul class="plain" style="margin-top:4px;">
+          <li>a. ICT Fundamentals</li>
+          <li>b. ICT Infrastructure</li>
+          <li>c. Information and Data Science Engineering</li>
+          <li>d. Computational Science and Engineering</li>
+          <li>e. Application Systems</li>
+          <li>f. Cyber Security</li>
+          <li>g. ICT Projects</li>
+          <li>h. ICT Management and Governance</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <h3>Professionalism as it Applies in ICT</h3>
+  <p class="intro">Name your selected two topic areas from the list above (a–e).</p>
+
+  <table style="margin-bottom:10px;">
+    <tr><td class="lbl-sm">Topic Area 1</td><td>c. Working Individually and in ICT Development Teams</td></tr>
+    <tr><td class="lbl-sm">Topic Area 2</td><td>d. Professional Communication</td></tr>
+  </table>
+
+  <p class="q">How have you developed your skills and knowledge during your professional experience for each of the above?</p>
+  <ul class="plain">
+    <li>Illustrate your depth of knowledge providing clear and concise explanation.</li>
+    <li>Limit your response to no more than one and a half pages (approx. 750 words max)</li>
+  </ul>
+
+  <div class="rbox">
+    <p><strong>Topic Area 1: Working Individually and in ICT Development Teams</strong></p>
+    <p>Throughout my career as a QA professional at Zerone Consulting, I have developed a thorough understanding of both individual accountability and collaborative teamwork within ICT development environments. Working within Agile Scrum delivery teams, I developed the discipline to manage my individual workload while contributing effectively to team objectives. In Agile environments each team member is accountable for delivering their committed tasks within sprint timelines, and this structure reinforced my ability to plan, prioritise, and execute independently. As QA Lead on the Digital Experience Platform project, I was embedded within a QA team of five operating within a broader project team of forty. I independently designed and executed test cases, wrote SQL validation queries, and performed API testing using Postman — each requiring individual technical initiative without day-to-day supervision.</p>
+    <p>ICT development is inherently collaborative, however, and I consistently recognised that individual outputs must align with team goals. I actively participated in sprint planning sessions, contributing test effort estimates and surfacing potential testing risks that could affect sprint commitments. In daily stand-ups I communicated my progress and blockers transparently, ensuring the team could make informed decisions about dependencies. I collaborated closely with developers to reproduce and diagnose defects, and with business analysts to clarify requirements and acceptance criteria before development commenced — building shared understanding of quality expectations across disciplines.</p>
+    <p>As I progressed to QA Test Lead on the Invoice Processing project, my team leadership responsibilities expanded significantly. Leading a team of twenty-one QA professionals required me to allocate tasks thoughtfully based on individual strengths, provide guidance on complex testing scenarios, review test deliverables for quality and consistency, and mentor junior team members. I facilitated regular team huddles to address testing challenges and introduced standardised templates to improve consistency — all while maintaining my own technical contributions to the project. This experience demonstrated that effective ICT team contribution is not limited to execution; it also includes creating conditions for others to perform well.</p>
+
+    <p><strong>Topic Area 2: Professional Communication</strong></p>
+    <p>Effective professional communication has been fundamental to my success as a QA professional. In ICT projects, quality assurance serves as a critical bridge between technical implementation and business expectations, and my ability to communicate clearly across both dimensions has been essential. I prepared and presented test execution reports and quality metrics to project stakeholders and senior management at the conclusion of each sprint and major release cycle. These reports translated technical quality data — defect counts, test pass rates, coverage metrics, and risk assessments — into formats meaningful to both technical and non-technical audiences, enabling informed go/no-go decisions for releases.</p>
+    <p>Within development teams, I maintained rigorous defect documentation practices in Azure DevOps. Each defect report I raised included clear reproduction steps, expected versus actual behaviour, supporting evidence (screenshots, SQL query outputs, API response logs), and an assessment of business impact. This precision reduced the time developers spent investigating defects and accelerated resolution cycles. I also reviewed and provided constructive feedback on test documentation written by team members, raising the overall standard of written communication within the QA function.</p>
+    <p>During Agile ceremonies I communicated testing progress, emerging risks, and quality concerns in a manner that was direct, evidence-based, and solution-oriented. When raising quality risks with project management or client stakeholders, I presented them alongside proposed mitigation strategies, demonstrating professionalism and constructive intent. My MBA background reinforced my understanding of business communication principles, which I applied to bridge the gap between technical QA activities and the broader business context in which they operated — contributing directly to improved team alignment, faster defect resolution, and higher stakeholder confidence in release quality.</p>
+  </div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 3</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 4  –  Section 3: Core ICT Knowledge (Part B)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <h3>Core ICT or Data Science Knowledge</h3>
+  <p class="intro">Name your selected two topic areas from the list above (a–h).</p>
+
+  <table style="margin-bottom:10px;">
+    <tr><td class="lbl-sm">Topic Area 3</td><td>e. Application Systems</td></tr>
+    <tr><td class="lbl-sm">Topic Area 4</td><td>g. ICT Projects</td></tr>
+  </table>
+
+  <p class="q">How have you developed your skills and knowledge during your professional experience for each of the above?</p>
+  <ul class="plain">
+    <li>Illustrate your depth of knowledge providing clear and concise explanation.</li>
+    <li>Limit your response to no more than one and a half pages (approx. 750 words max)</li>
+  </ul>
+
+  <div class="rbox">
+    <p><strong>Topic Area 3: Application Systems</strong></p>
+    <p>My professional experience has given me extensive hands-on knowledge of complex application systems, gained through rigorous testing of both frontend and backend layers across enterprise platforms. In the Enterprise Digital Experience &amp; Customer Engagement Platform project, I worked with a multi-tier application system comprising content management, user engagement, and transactional workflow modules integrated across web and mobile channels. To design effective tests, I developed a thorough understanding of the system architecture, including how the frontend presentation layer communicated with backend RESTful API services and how data persisted across relational databases.</p>
+    <p>I used Postman extensively to test APIs, validating request and response payloads, HTTP status codes, authentication headers, and error handling behaviours. This work revealed integration defects between modules that would not have been detectable through UI-level testing alone. For cross-browser and cross-platform compatibility testing, I used LambdaTest to execute tests across different browser versions and operating systems, ensuring consistent application behaviour regardless of the end-user's environment. I also applied Selenium for test automation to address repetitive regression scenarios, gaining practical experience in how automation integrates with application testing workflows.</p>
+    <p>In the Enterprise Invoice Processing System, I gained deep knowledge of a backend-intensive application that processed financial data through complex validation, transformation, and storage pipelines. My SQL-based data validation work required a detailed understanding of the application's data model, including table relationships, data types, and business rules encoded in stored procedures and validation logic. I wrote complex SQL queries involving multi-table joins, aggregations, and conditional logic to compare expected versus actual data outcomes at each stage of the invoice processing workflow. I also used Burp Suite for basic security testing, gaining familiarity with application vulnerability assessment in a healthcare financial context and reinforcing the importance of security-conscious testing practices.</p>
+
+    <p><strong>Topic Area 4: ICT Projects</strong></p>
+    <p>My involvement in both enterprise projects has provided substantial experience with ICT project management principles and practices, particularly within Agile Scrum delivery frameworks. In the Digital Experience Platform project (2021–2024), I contributed to project planning by providing test effort estimates during sprint planning and identifying testing dependencies requiring coordination with development activities. I tracked testing progress against sprint commitments using Azure DevOps, escalating risks when testing timelines were under pressure. My experience with Azure DevOps as a comprehensive project tracking tool gave me visibility into the full software delivery lifecycle, from backlog management through sprint execution and release deployment.</p>
+    <p>In the Invoice Processing project (2024–Present), my project management responsibilities expanded further. I provided effort estimations and supported release planning activities, ensuring that testing timelines were realistic and properly resourced. I monitored test execution progress against project milestones and generated regular reports for project management and stakeholders, maintaining transparency about quality status throughout the release cycle. I participated in release governance activities including quality gate sign-off and coordinating UAT scheduling with business stakeholders.</p>
+    <p>Both projects reinforced my understanding that quality assurance within ICT projects is not merely an execution function but a strategic discipline that must be integrated into project planning, risk management, and governance. My MBA background supported my ability to contextualise QA activities within broader project management frameworks, enabling me to communicate the business implications of quality risks and advocate effectively for adequate testing investment. Through these experiences, I have developed a well-rounded understanding of how ICT projects deliver value and how quality assurance practices contribute to sustainable, reliable outcomes.</p>
+  </div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 4</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 5  –  Section 4: Project Report 1 (About + Client + Resources)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <h2>4. &nbsp;RPL Project Reports</h2>
+  <p class="intro">In Section 4, you must demonstrate your command and implementation of the knowledge and skill development described in Section 3 by providing two project reports.</p>
+
+  <div class="ethics-box" style="background:#fff8f8;">
+    <p><strong>Each Project Report must demonstrate your in-depth ICT or data science knowledge by:</strong></p>
+    <ol class="inst" style="margin-left:18px;margin-top:4px;">
+      <li>Providing a clear written description of a significant completed project, engagement, or work episode undertaken by you during your professional career,</li>
+      <li>Highlighting your individual skills and contribution to a particular role/s in the profession</li>
+      <li>Confirming your professional currency: Project 1 must have been undertaken within the last two years, and Project 2 must have been within the last four years.</li>
+    </ol>
+  </div>
+
+  <h3>Project Summary</h3>
+  <table style="margin-bottom:6px;">
+    <tr><td class="lbl">Project 1 Name</td><td>Enterprise Digital Experience &amp; Customer Engagement Platform</td></tr>
+    <tr><td class="lbl">Start Date*</td><td>07/2022</td></tr>
+    <tr><td class="lbl">End Date</td><td>12/2024</td></tr>
+  </table>
+  <p class="note">*This project must have been undertaken within the last two years.</p>
+
+  <table style="margin-bottom:6px;">
+    <tr><td class="lbl">Project 2 Name</td><td>Enterprise Invoice Processing and Backend Validation System</td></tr>
+    <tr><td class="lbl">Start Date^</td><td>01/2024</td></tr>
+    <tr><td class="lbl">End Date</td><td>Present (05/2026)</td></tr>
+  </table>
+  <p class="note">^This project must have been undertaken within the last four years.</p>
+
+  <hr class="sep">
+
+  <div class="proj-subtitle">Project Report 1</div>
+
+  <p class="intro">Focus on quality, rather than quantity. Each Project Report should be no more than 4–5 pages.</p>
+
+  <h3>1. &nbsp;About Project 1</h3>
+  <table>
+    <tr><td class="lbl">Project 1 Name</td><td>Enterprise Digital Experience &amp; Customer Engagement Platform</td></tr>
+    <tr><td class="lbl">Nature of Project</td><td>Development and maintenance of a large-scale enterprise digital experience platform delivering unified brand, customer and commerce experiences across web and mobile channels</td></tr>
+    <tr><td class="lbl">Location/s of Project</td><td>India (Remote / Hybrid)</td></tr>
+    <tr><td class="lbl">Name of Your Employer</td><td>Zerone Consulting</td></tr>
+    <tr><td class="lbl">Total Project Duration</td><td>From &nbsp; 01/2021 &nbsp;&nbsp; To &nbsp; 12/2024</td></tr>
+    <tr><td class="lbl">Your Involvement*</td><td>From &nbsp; 07/2022 &nbsp;&nbsp; To &nbsp; 12/2024</td></tr>
+  </table>
+  <p class="note">*This project must have been undertaken within the last two years.</p>
+
+  <h4>1.1 &nbsp;Client Details</h4>
+  <table>
+    <tr><td class="lbl">Client's Business Name</td><td>Confidential Client</td></tr>
+    <tr><td class="lbl">Business Address</td><td>Confidential</td></tr>
+    <tr><td class="lbl">Web Address</td><td>Confidential</td></tr>
+    <tr><td class="lbl">General Email Address</td><td>Confidential</td></tr>
+    <tr><td class="lbl">Contact Name/s</td><td>Confidential</td></tr>
+    <tr><td class="lbl">Contact Phone Number/s</td><td>Confidential</td></tr>
+  </table>
+
+  <h4>1.2 &nbsp;Project Resources</h4>
+  <table>
+    <tr><td class="lbl-sm">Your Team Size</td><td>5</td></tr>
+    <tr><td class="lbl-sm">Total Project Team Size</td><td>40</td></tr>
+  </table>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 5</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 6  –  Project Report 1 – Personal Involvement + Business Problem + Solution (a,b)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <h4>1.3 &nbsp;Personal Involvement</h4>
+
+  <p class="q">a) List the project phases you were involved in.</p>
+  <table>
+    <tr>
+      <th class="col-hdr" style="width:16%;">Start</th>
+      <th class="col-hdr" style="width:16%;">End</th>
+      <th class="col-hdr">Phase Description</th>
+    </tr>
+    <tr><td>07/2022</td><td>10/2022</td><td>Requirements Analysis &amp; Test Planning</td></tr>
+    <tr><td>11/2022</td><td>06/2023</td><td>Test Design &amp; Execution – Phase 1 (Core Modules)</td></tr>
+    <tr><td>07/2023</td><td>06/2024</td><td>Regression, Integration &amp; API Testing</td></tr>
+    <tr><td>07/2024</td><td>12/2024</td><td>Final Release Testing, UAT Support &amp; Quality Sign-off</td></tr>
+  </table>
+
+  <p class="q">b) Describe your role/s and responsibilities in the project.</p>
+  <div class="rbox">
+    <p>As the QA Lead for this project, my primary responsibilities encompassed overseeing all quality assurance activities across multiple modules of the Enterprise Digital Experience Platform. I was responsible for analysing business and technical requirements, designing comprehensive test scenarios, and ensuring thorough test coverage across functional, regression, and integration testing dimensions. I led a QA team of five professionals, coordinating daily activities and reviewing their test deliverables to maintain consistency and quality standards across the team.</p>
+    <p>I acted as the primary liaison between the QA team and the development and business analysis teams, facilitating clear communication and timely resolution of defects. My role required balancing hands-on testing activities with strategic quality planning, ensuring that each sprint delivered tested, production-ready features. I was directly responsible for test environment setup, test data preparation, defect lifecycle management in Azure DevOps, and final quality sign-off before each production release.</p>
+  </div>
+
+  <h3>2. &nbsp;Business Opportunity or Problem</h3>
+  <p class="q">a) Describe the business opportunity or problem(s) this project addressed.</p>
+  <div class="rbox">
+    <p>The client required a unified digital experience platform capable of delivering consistent brand, customer, and commerce experiences across web and mobile channels. Prior to this project, the client lacked an integrated system that could manage content, user engagement, and transactional workflows in a cohesive manner. This fragmentation led to inconsistent customer journeys, limited personalisation capabilities, and high maintenance overhead across disconnected legacy systems.</p>
+    <p>The project addressed the need for a modern, scalable digital platform that could consolidate these capabilities while ensuring high reliability, performance, and security. My involvement was specifically focused on ensuring that each delivered module met required quality standards before release, addressing the business risk of defects reaching production environments and negatively impacting customer experience and brand trust.</p>
+  </div>
+
+  <h3>3. &nbsp;Solution</h3>
+  <p class="q">a) Discuss your contribution to the solution, project, or engagement.</p>
+  <div class="rbox">
+    <p>My contribution centred on establishing and executing a comprehensive quality assurance strategy across the platform's multiple modules. I began by analysing business requirements and technical specifications to identify test scenarios covering the full scope of user journeys and backend processes. I designed functional, regression, integration, and exploratory test cases, ensuring that each module was thoroughly validated before integration into the broader system.</p>
+    <p>I performed backend validation using SQL queries to verify that data processed by the platform was correctly stored, transformed, and retrieved from the database. I conducted API testing using Postman to validate the request/response structures of the RESTful services underpinning the platform, ensuring that integrations between modules functioned as expected. I used Azure DevOps to log, track, and manage defects through their full lifecycle, collaborating closely with developers to ensure timely resolution. I also performed cross-browser and cross-platform compatibility testing using LambdaTest, ensuring a consistent user experience across different browsers and devices.</p>
+  </div>
+
+  <p class="q">b) List the major deliverables of the project that you were responsible for or contributed to.</p>
+  <div class="rbox">
+    <ul>
+      <li>Test strategy and test plan documents for each major platform module</li>
+      <li>Functional, regression, and integration test case suites</li>
+      <li>Defect reports and defect lifecycle management records in Azure DevOps</li>
+      <li>API test collections in Postman for service integration validation</li>
+      <li>SQL validation scripts for backend data integrity checks</li>
+      <li>Test execution reports and quality metrics dashboards for stakeholders</li>
+      <li>End-of-sprint and pre-release quality sign-off documentation</li>
+      <li>Cross-browser compatibility test reports via LambdaTest</li>
+    </ul>
+  </div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 6</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 7  –  Project Report 1 – Solution (c,d) + Results
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <p class="q">c) Describe any design or problem-solving methods you used on this project.</p>
+  <div class="rbox">
+    <p>I applied a risk-based testing approach to prioritise test efforts, focusing on the highest-risk modules and user journeys first to ensure critical functionalities were validated early in each sprint cycle. I used equivalence partitioning and boundary value analysis when designing test cases for form inputs and validation rules, ensuring comprehensive coverage without redundancy. For complex end-to-end user journey scenarios, I created test flow diagrams mapping out process steps and potential failure points before execution commenced.</p>
+    <p>When defects were identified, I followed a structured root cause analysis approach to determine whether issues were isolated or symptomatic of systemic problems, enabling more targeted remediation. I introduced test checklists to standardise quality checks across the team, reducing the risk of test coverage gaps. For regression cycles, I adopted a tiered approach — prioritising high-impact, high-frequency user paths for each release — to maintain efficiency as the platform scope expanded across sprints.</p>
+  </div>
+
+  <p class="q">d) Was your solution/s implemented? If so, describe the role you had, if any, in the implementation.</p>
+  <div class="rbox">
+    <p>Yes, the solutions I contributed to were fully implemented and deployed into the client's production environment across multiple release cycles. My role in implementation included conducting final regression test cycles before each major release, validating that all defects from previous cycles had been resolved and that no regression issues had been introduced by new changes.</p>
+    <p>I performed production readiness checks and provided quality sign-off documentation that served as a mandatory gate for deployment approval. I participated in post-deployment smoke testing to verify that the production environment was functioning as expected following each release. Where post-deployment issues were identified, I collaborated promptly with the development team to diagnose and resolve them, minimising any impact on end users.</p>
+  </div>
+
+  <h3>4. &nbsp;Results</h3>
+  <p class="q">a) Assess the overall success or failure of the project.</p>
+  <div class="rbox">
+    <p>The project was largely successful, delivering a fully functional digital experience platform that met the client's requirements for unified, multi-channel customer engagement. The quality assurance approach I led contributed to a measurable improvement in defect detection during testing phases, significantly reducing the number of defects reaching production. The regression test suite I developed provided a reliable safety net for each release cycle, enabling the team to release with confidence.</p>
+    <p>Stakeholder satisfaction with the quality of deliverables was high, and the testing processes I established were maintained and built upon in subsequent project phases. The platform supported a large volume of end-user interactions and demonstrated strong stability in production throughout its operational lifecycle. The structured QA processes introduced during this project became a model for subsequent engagements at Zerone Consulting.</p>
+  </div>
+
+  <p class="q">b) In retrospect, what would you have done differently on this project?</p>
+  <div class="rbox">
+    <p>In retrospect, I would have prioritised earlier adoption of a comprehensive test automation strategy to address the growing volume of regression testing as the platform expanded. While I introduced basic Selenium automation during the project, a more systematic approach from the outset would have improved efficiency and allowed the team to focus on exploratory and higher-value testing activities.</p>
+    <p>I would also have invested more time in establishing a formal performance testing practice, as performance-related issues were occasionally identified late in the release cycle. Additionally, I would have pushed for more structured knowledge transfer sessions with the development team to build shared ownership of quality, rather than positioning QA solely as a separate validation function at the end of the development pipeline.</p>
+  </div>
+
+  <hr class="sep">
+  <div class="center">— End of Project Report 1. Continue to Project Report 2 on the next page. —</div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 7</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 8  –  Project Report 2 – About + Client + Resources
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <div class="proj-subtitle">Project Report 2</div>
+  <p class="intro">Focus on quality, rather than quantity. Each Project Report should be no more than 4–5 pages.</p>
+
+  <h3>1. &nbsp;About Project 2</h3>
+  <table>
+    <tr><td class="lbl">Project 2 Name</td><td>Enterprise Invoice Processing and Backend Validation System</td></tr>
+    <tr><td class="lbl">Nature of Project</td><td>Backend-driven system for processing, validating, and managing large volumes of healthcare invoice data and financial transactions across integrated enterprise systems</td></tr>
+    <tr><td class="lbl">Location/s of Project</td><td>India (Remote / Hybrid)</td></tr>
+    <tr><td class="lbl">Name of Your Employer</td><td>Zerone Consulting</td></tr>
+    <tr><td class="lbl">Total Project Duration</td><td>From &nbsp; 01/2024 &nbsp;&nbsp; To &nbsp; Present (05/2026)</td></tr>
+    <tr><td class="lbl">Your Involvement^</td><td>From &nbsp; 01/2024 &nbsp;&nbsp; To &nbsp; Present (05/2026)</td></tr>
+  </table>
+  <p class="note">^This project must have been undertaken within the last four years.</p>
+
+  <h4>1.1 &nbsp;Client Details</h4>
+  <table>
+    <tr><td class="lbl">Client's Business Name</td><td>Confidential Healthcare Client</td></tr>
+    <tr><td class="lbl">Business Address</td><td>Confidential</td></tr>
+    <tr><td class="lbl">Web Address</td><td>Confidential</td></tr>
+    <tr><td class="lbl">General Email Address</td><td>Confidential</td></tr>
+    <tr><td class="lbl">Contact Name/s</td><td>Confidential</td></tr>
+    <tr><td class="lbl">Contact Phone Number/s</td><td>Confidential</td></tr>
+  </table>
+
+  <h4>1.2 &nbsp;Project Resources</h4>
+  <table>
+    <tr><td class="lbl-sm">Your Team Size</td><td>21</td></tr>
+    <tr><td class="lbl-sm">Total Project Team Size</td><td>80</td></tr>
+  </table>
+
+  <h4>1.3 &nbsp;Personal Involvement</h4>
+  <p class="q">a) List the project phases you were involved in.</p>
+  <table>
+    <tr>
+      <th class="col-hdr" style="width:16%;">Start</th>
+      <th class="col-hdr" style="width:16%;">End</th>
+      <th class="col-hdr">Phase Description</th>
+    </tr>
+    <tr><td>01/2024</td><td>03/2024</td><td>Requirements Analysis &amp; Test Strategy Design</td></tr>
+    <tr><td>04/2024</td><td>09/2024</td><td>Test Design, Backend Validation &amp; API Testing</td></tr>
+    <tr><td>10/2024</td><td>03/2025</td><td>System Integration Testing &amp; UAT Coordination</td></tr>
+    <tr><td>04/2025</td><td>05/2026</td><td>Production Validation, Regression &amp; Continuous Testing</td></tr>
+  </table>
+
+  <p class="q">b) Describe your role/s and responsibilities in the project.</p>
+  <div class="rbox">
+    <p>As QA Test Lead for this project, I was responsible for establishing and overseeing the entire quality assurance function for a complex backend invoice processing system serving a healthcare client. My role involved designing the overall test strategy, leading a QA team of twenty-one professionals, and ensuring that all testing activities aligned with project milestones and release schedules. I directly analysed system requirements and translated them into comprehensive test plans addressing the complex business rules governing invoice processing, financial validation, and data transformation workflows.</p>
+    <p>I also acted as the quality governance lead — reviewing and approving test deliverables, providing effort estimations, and representing QA interests in project planning and release management discussions. I coordinated UAT activities with business stakeholders, supported production validation processes, and led defect triage sessions with the development team to drive timely resolution of critical issues.</p>
+  </div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 8</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 9  –  Project Report 2 – Business Problem + Solution (a,b,c,d)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <h3>2. &nbsp;Business Opportunity or Problem</h3>
+  <p class="q">a) Describe the business opportunity or problem(s) this project addressed.</p>
+  <div class="rbox">
+    <p>The client, a healthcare organisation, required a reliable and accurate backend system for processing large volumes of invoice data across its operations. Existing processes were largely manual, error-prone, and lacked the scalability needed to handle growing transaction volumes. The business problem was twofold: first, the need for an automated invoice processing system that could ingest, validate, transform, and store financial data accurately; and second, the need for a robust quality assurance framework to ensure the system met the strict accuracy requirements imposed by healthcare financial compliance obligations.</p>
+    <p>Data errors in invoice processing could result in financial losses, regulatory compliance violations, and significant operational disruption. My involvement was critical in ensuring the system was rigorously tested and that all potential defects were identified and resolved before impacting production operations and the client's financial workflows.</p>
+  </div>
+
+  <h3>3. &nbsp;Solution</h3>
+  <p class="q">a) Discuss your contribution to the solution, project, or engagement.</p>
+  <div class="rbox">
+    <p>My contribution was focused on designing and executing a comprehensive testing strategy tailored to the unique challenges of a backend-intensive invoice processing system. I developed detailed test cases for each invoice processing workflow, covering normal processing paths, exception handling scenarios, and edge cases involving unusual or invalid data inputs. I performed extensive database validation using advanced SQL queries to verify that invoice data was correctly ingested, transformed, and stored across multiple database tables, ensuring data integrity and consistency throughout the system pipeline.</p>
+    <p>I conducted API testing using Postman to validate data flows between the invoice processing services and integrated downstream systems, identifying integration defects that could result in data loss or corruption. I led defect triage sessions, collaborating with development teams to diagnose complex backend failures and verify that fixes were implemented correctly. For UAT activities, I coordinated with business users to ensure that test scenarios reflected real-world invoice processing cases and that validation covered the client's operational requirements comprehensively.</p>
+  </div>
+
+  <p class="q">b) List the major deliverables of the project that you were responsible for or contributed to.</p>
+  <div class="rbox">
+    <ul>
+      <li>Comprehensive test strategy and test plan for the invoice processing system</li>
+      <li>Detailed test case suites for functional, integration, regression, and edge case scenarios</li>
+      <li>SQL validation scripts for multi-layer database integrity verification</li>
+      <li>API test collections in Postman for service integration testing</li>
+      <li>Defect reports and defect management records in Azure DevOps</li>
+      <li>Test execution reports and quality metrics dashboards for stakeholders</li>
+      <li>UAT test plans, execution documentation, and business sign-off records</li>
+      <li>Production validation checklists and release quality sign-off documentation</li>
+      <li>QA process documentation, team guidelines, and onboarding materials</li>
+    </ul>
+  </div>
+
+  <p class="q">c) Describe any design or problem-solving methods you used during this project.</p>
+  <div class="rbox">
+    <p>I adopted a data-driven testing approach for this project, recognising that the accuracy of invoice processing was fundamentally a data quality challenge. I developed comprehensive data scenarios covering the full spectrum of invoice types, validation rules, and transformation requirements, ensuring test data was representative of real-world inputs. For complex validation rules, I applied decision table testing to systematically map combinations of input conditions to expected outcomes, ensuring all rule permutations were covered and no critical combination was overlooked.</p>
+    <p>I also applied exploratory testing techniques to identify unexpected system behaviours not captured by formal test cases. For defect analysis, I used a structured five-whys approach to investigate root causes of recurring defect patterns, enabling targeted process improvements. I introduced a peer review process for test cases across the twenty-one-member QA team to ensure consistency and completeness, and I facilitated team sessions to share knowledge of complex invoice processing business rules, reducing individual knowledge silos within the QA function.</p>
+  </div>
+
+  <p class="q">d) Was your solution/s implemented? If so, describe the role you had, if any, in the implementation.</p>
+  <div class="rbox">
+    <p>The invoice processing system has been progressively implemented and is currently in active production use. My role in implementation included coordinating UAT activities with business users to validate that the system processed invoices correctly in production-representative environments. I provided production validation support, executing targeted validation scripts and queries to verify system behaviour following each deployment. I also established a production monitoring checklist for the QA team, ensuring that post-deployment issues were identified and escalated promptly. The ongoing nature of this project means I continue to contribute to each incremental release through regression testing, validation of new features, and production readiness support.</p>
+  </div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 9</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE 10  –  Project Report 2 – Results
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="acs-header">
+    <div></div>
+    <div class="acs-logo">acs</div>
+  </div>
+
+  <h3>4. &nbsp;Results</h3>
+  <p class="q">a) Assess the overall success or failure of the project.</p>
+  <div class="rbox">
+    <p>The project has delivered significant improvements to the client's invoice processing operations. The rigorous testing approach I led contributed to a substantial reduction in data inconsistencies and processing errors in production, directly improving the accuracy and reliability of the client's financial workflows. The QA governance framework I established has provided clear quality standards and accountability mechanisms, enabling the team to maintain high release quality despite the complexity of the system and the large project team size.</p>
+    <p>Stakeholder feedback on the quality of delivered functionality has been positive, and the systematic testing approach has built considerable confidence in the system's reliability among both technical teams and business users. The project is ongoing, with continuous improvements being made to both the invoice processing system and the QA processes supporting it. The QA practices established during this engagement have strengthened Zerone Consulting's capability in backend testing and healthcare financial system quality assurance.</p>
+  </div>
+
+  <p class="q">b) In retrospect, what would you have done differently on this project?</p>
+  <div class="rbox">
+    <p>In retrospect, I would have prioritised the development of a more comprehensive automated testing suite earlier in the project lifecycle, particularly for the high-volume data validation scenarios that are time-consuming to execute manually. Earlier investment in automation for repetitive SQL validation checks and API regression scenarios would have freed the team to focus more effort on exploratory testing and complex edge cases.</p>
+    <p>I would also have established more formal onboarding and domain training processes for the QA team at the outset, given the complexity of the invoice processing domain and the need for team members to understand intricate business rules before writing effective test cases. Additionally, I would have pushed for greater QA involvement in the requirements definition phase, as some defects discovered late in testing were attributable to ambiguous requirements that could have been clarified earlier through structured QA participation in the design process.</p>
+  </div>
+
+  <div class="pfoot">
+    <span>ACS Migration Skills Assessment | Recognition of Prior Learning (RPL) Form | April 2024</span>
+    <span>Page 10</span>
+  </div>
+</div>
+
+</body>
+</html>

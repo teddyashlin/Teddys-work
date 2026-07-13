@@ -1,0 +1,53 @@
+OK: Manual Testing Fundamentals for Beginners -> https://www.youtube.com/watch?v=TDynSmrzpXw (Guru99)
+OK: Build a Java Automation Framework from Scratch -> https://www.youtube.com/watch?v=nCBtBcGQT7A (Rahul Shetty Academy)
+OK: Selenium Locators Deep Dive -> https://www.youtube.com/watch?v=VuO7gUmYllY (SDET- QA)
+OK: Selenium Waits and Synchronization -> https://www.youtube.com/watch?v=YyB2NGV69xE (Naveen AutomationLabs)
+OK: Page Object Model with Selenium and TestNG -> https://www.youtube.com/watch?v=-0F-YBAQdGE (Automation Step by Step)
+OK: Playwright API Testing + UI Flow Combo -> https://www.youtube.com/watch?v=ziuIDwX18h4 (SDET- QA)
+OK: Cypress Flaky Test Debugging -> https://www.youtube.com/watch?v=JlBCdRlvPWk (Cypress.io)
+OK: Postman for Beginners Full Tutorial -> https://www.youtube.com/watch?v=MFxk5BZulVU (Codemify)
+OK: Web Security Testing with OWASP ZAP -> https://www.youtube.com/watch?v=gxlI1uQWg0U (SanQA Mastery)
+OK: ISTQB Foundation Level Syllabus Overview -> https://www.youtube.com/watch?v=g_6HGXqTkw0 (Software Testing Mentor)
+OK: ISTQB Test Techniques Explained -> https://www.youtube.com/watch?v=NF_cwuxN4jY (Maged Koshty - ExpertWave)
+OK: Automation Framework Design Principles -> https://www.youtube.com/watch?v=16VvybTgiMQ (The Testing Academy)
+OK: Manual Testing Defect Lifecycle Walkthrough -> https://www.youtube.com/watch?v=thSQbTRwMKQ (QA Insights)
+OK: Playwright Visual Testing Basics -> https://www.youtube.com/watch?v=v2H1O0FJhdw (TestMu AI (Formerly LambdaTest))
+
+Updated 50 tutorials.
+Unresolved: 36
+ - Writing Great Test Cases in Manual Testing
+ - Automation Testing Roadmap 2026
+ - Selenium WebDriver Basics with Java
+ - Playwright Crash Course for Testers
+ - Playwright Fixtures and Parallel Execution
+ - Cypress Basics for End-to-End Testing
+ - Cypress Best Practices and Folder Structure
+ - API Testing Essentials for QA Engineers
+ - Advanced API Assertions and Data Contracts
+ - Postman Collection Runner and Newman CI
+ - SQL for Testers - SELECT to JOIN
+ - SQL Joins with Real QA Examples
+ - Java Basics Every Automation Tester Needs
+ - Java OOP Concepts for Selenium Frameworks
+ - Performance Testing Fundamentals
+ - Performance Test Plan Design
+ - JMeter Complete Tutorial for Beginners
+ - JMeter Correlation and Parameterization
+ - Security Testing Basics for QA
+ - ISTQB Practice Questions and Explanations
+ - Manual Testing Interview Questions 2026
+ - Advanced Selenium Java Interview Series
+ - Playwright with TypeScript Full Project
+ - Cypress API Testing Tutorial
+ - REST API Testing with Postman Assertions
+ - Postman Mock Servers and Environments
+ - SQL Data Validation in ETL Testing
+ - Java Streams for Test Data Handling
+ - Performance Bottleneck Analysis for Testers
+ - JMeter Distributed Testing Guide
+ - Security Testing Checklist for QA Teams
+ - Selenium Grid 4 Tutorial for Parallel UI Tests
+ - Cypress Component Testing Introduction
+ - API Testing Strategy for Agile Teams
+ - SQL Query Challenges for QA Interviews
+ - ISTQB Exam Prep - Last Minute Revision
