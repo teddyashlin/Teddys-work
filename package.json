@@ -1,0 +1,24 @@
+{
+  "name": "secure-pro-tool",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Portable QA Security Testing Assistant",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "patch-package",
+    "dev": "npm run dev -w apps/desktop",
+    "build": "npm run build -w apps/desktop",
+    "package:portable": "npm run build:win -w apps/desktop",
+    "test": "npm run test -w apps/desktop",
+    "lint": "npm run lint -w apps/desktop"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "patch-package": "^8.0.1"
+  }
+}

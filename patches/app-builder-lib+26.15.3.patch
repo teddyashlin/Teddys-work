@@ -1,0 +1,28 @@
+diff --git a/node_modules/app-builder-lib/out/util/electronGet.js b/node_modules/app-builder-lib/out/util/electronGet.js
+index a941f9d..1c98a7e 100644
+--- a/node_modules/app-builder-lib/out/util/electronGet.js
++++ b/node_modules/app-builder-lib/out/util/electronGet.js
+@@ -184,7 +184,22 @@ async function extractArchive(file, dir) {
+             throw new Error(`Extraction of ${path.basename(file)} produced no files`);
+         }
+         await fs.rm(dir, { recursive: true, force: true });
+-        await fs.rename(tmpDir, dir);
++        // On Windows, an antivirus on-access scanner (e.g. Sophos) can transiently hold a handle on a
++        // freshly-extracted executable, causing this rename to fail with EPERM/EBUSY. Retry with backoff
++        // instead of failing the whole build on what is usually a sub-10-second lock window.
++        for (let attempt = 1; ; attempt++) {
++            try {
++                await fs.rename(tmpDir, dir);
++                break;
++            }
++            catch (err) {
++                if (!["EPERM", "EBUSY", "ENOTEMPTY"].includes(err.code) || attempt >= 10) {
++                    throw err;
++                }
++                builder_util_1.log.warn({ err: err.message, attempt }, "rename of extracted archive failed, retrying (possible antivirus lock)");
++                await new Promise(r => setTimeout(r, Math.min(1000 * attempt, 5000)));
++            }
++        }
+     }
+     finally {
+         await release().catch(err => builder_util_1.log.warn({ err }, "failed to release lockfile"));
