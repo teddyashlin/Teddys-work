@@ -125,7 +125,17 @@ function sleep(ms: number): Promise<void> {
 }
 
 export async function crawlSite(
-  startUrl: string,
+  /**
+   * One or more seed URLs to start from - always includes the site origin
+   * AND the user's actual target URL (see NativeEngine.crawl()). If the
+   * origin redirects to a dead-end unauthenticated/unauthorized page (common
+   * on apps gated by a login), the target URL itself might still be a real,
+   * reachable page with real content and links - ZAP's own engine has an
+   * equivalent fallback (it explicitly visits the login URL when form-auth
+   * setup fails, via accessUrl), and without this the native crawler could
+   * silently visit nothing but that one dead-end page.
+   */
+  startUrls: string | string[],
   headers: Record<string, string>,
   isCancelled: () => boolean,
   onProgress: (pagesVisited: number) => void,
@@ -140,9 +150,10 @@ export async function crawlSite(
    */
   reauthenticate?: () => Promise<Record<string, string> | null>,
 ): Promise<NativeCrawlResult> {
-  const origin = new URL(startUrl).origin;
+  const seeds = Array.isArray(startUrls) ? startUrls : [startUrls];
+  const origin = new URL(seeds[0]).origin;
   const visited = new Set<string>();
-  const queue: string[] = [startUrl];
+  const queue: string[] = [...new Set(seeds)];
   const pages: CrawledPage[] = [];
   const forms: DiscoveredForm[] = [];
   let currentHeaders = headers;

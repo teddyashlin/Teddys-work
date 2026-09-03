@@ -173,7 +173,7 @@ export class NativeEngine implements ScanEngine {
         : undefined;
 
     const result = await crawlSite(
-      this.siteOrigin(ctx),
+      [this.siteOrigin(ctx), ctx.targetUrl],
       this.sessionHeaders,
       ctx.isCancelled,
       (pagesVisited) => {
