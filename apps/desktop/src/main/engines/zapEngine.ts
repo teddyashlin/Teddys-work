@@ -1,5 +1,5 @@
 import type { AppSettings, ScanProfile } from "@shared";
-import { ZapClient } from "./zapClient";
+import { ZapClient, type ZapAlert } from "./zapClient";
 import { ensureZapRunning, getZapHomeDir, wasZapKilledByDiskSpace } from "./zapProcessManager";
 import { checkDiskSpace, MIN_FREE_DISK_MB } from "./diskSpace";
 import {
@@ -567,6 +567,14 @@ export class ZapEngine implements ScanEngine {
     }
   }
 
+  /** ZAP's "sourceid" is "1" for a passive-scan rule and "2" for an active one - matches the "Passive (10055 - CSP)" / "Active (...)" style label shown in ZAP's own alert detail view. */
+  private zapSourceLabel(alert: ZapAlert): string {
+    const ruleTag = alert.alertRef ? ` (${alert.alertRef})` : "";
+    if (alert.sourceid === "1") return `Passive (ZAP${ruleTag})`;
+    if (alert.sourceid === "2") return `Active (ZAP${ruleTag})`;
+    return `ZAP${ruleTag}`;
+  }
+
   async collectFindings(ctx: ScanEngineContext): Promise<RawEngineFinding[]> {
     const alerts = await this.client.alertsForUrl(this.siteOrigin(ctx));
     const zapFindings = alerts.map((alert) => {
@@ -582,6 +590,11 @@ export class ZapEngine implements ScanEngine {
         reference: alert.reference,
         cweId: alert.cweid,
         sourceAlertId: alert.id ?? alert.alertRef,
+        parameter: alert.param || undefined,
+        attack: alert.attack || undefined,
+        wascId: alert.wascid || undefined,
+        alertReference: alert.alertRef,
+        sourceEngine: this.zapSourceLabel(alert),
       } satisfies RawEngineFinding;
     });
     return [...zapFindings, ...this.extraFindings];
