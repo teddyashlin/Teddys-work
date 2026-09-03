@@ -156,14 +156,36 @@ export class NativeEngine implements ScanEngine {
   }
 
   async crawl(ctx: ScanEngineContext): Promise<CrawlResult> {
-    const result = await crawlSite(this.siteOrigin(ctx), this.sessionHeaders, ctx.isCancelled, (pagesVisited) => {
-      ctx.onProgress({
-        step: "crawl",
-        percentComplete: Math.min(40, 25 + Math.round(pagesVisited / 5)),
-        message: `Discovering pages and links (${pagesVisited} fetched)...`,
-        level: "info",
-      });
-    });
+    const reauthenticate =
+      ctx.authConfig.type === "form"
+        ? async () => {
+            const session = await establishSession(ctx.authConfig, ctx.targetUrl);
+            if (!session.headers.Cookie) return null;
+            this.sessionHeaders = session.headers;
+            ctx.onProgress({
+              step: "crawl",
+              percentComplete: 30,
+              message: "Detected a logged-out page mid-crawl - re-authenticated and continuing.",
+              level: "warn",
+            });
+            return session.headers;
+          }
+        : undefined;
+
+    const result = await crawlSite(
+      this.siteOrigin(ctx),
+      this.sessionHeaders,
+      ctx.isCancelled,
+      (pagesVisited) => {
+        ctx.onProgress({
+          step: "crawl",
+          percentComplete: Math.min(40, 25 + Math.round(pagesVisited / 5)),
+          message: `Discovering pages and links (${pagesVisited} fetched)...`,
+          level: "info",
+        });
+      },
+      reauthenticate,
+    );
     this.crawledPages = result.pages;
     this.discoveredForms = result.forms;
     ctx.onProgress({

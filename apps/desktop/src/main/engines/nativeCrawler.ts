@@ -12,9 +12,13 @@
  * documented limitation ZAP's traditional (non-AJAX) spider has.
  */
 
+import { extractLoginFormFromHtml } from "./loginFormDetector";
+
 const MAX_PAGES = 150;
 const REQUEST_TIMEOUT_MS = 15_000;
 const CRAWL_DELAY_MS = 150;
+/** Caps automatic re-login attempts per crawl - without this, genuinely wrong credentials would re-trigger a login attempt on every single page that looks logged-out, turning one bad login into hundreds of pointless requests. */
+const MAX_REAUTH_ATTEMPTS = 2;
 
 export interface CrawledPage {
   url: string;
@@ -125,12 +129,24 @@ export async function crawlSite(
   headers: Record<string, string>,
   isCancelled: () => boolean,
   onProgress: (pagesVisited: number) => void,
+  /**
+   * Called when a fetched page looks like a login form - i.e. the session
+   * appears to have dropped mid-crawl. Returning new headers re-fetches the
+   * current page with them before continuing, mirroring ZAP's Forced User
+   * Mode (which re-authenticates automatically on the same signal) instead
+   * of silently crawling the rest of the site unauthenticated. Omit to
+   * disable (matches old behavior) - only meaningful for Form Login, since
+   * other auth types have no session to lose.
+   */
+  reauthenticate?: () => Promise<Record<string, string> | null>,
 ): Promise<NativeCrawlResult> {
   const origin = new URL(startUrl).origin;
   const visited = new Set<string>();
   const queue: string[] = [startUrl];
   const pages: CrawledPage[] = [];
   const forms: DiscoveredForm[] = [];
+  let currentHeaders = headers;
+  let reauthAttemptsRemaining = reauthenticate ? MAX_REAUTH_ATTEMPTS : 0;
 
   while (queue.length > 0 && pages.length < MAX_PAGES) {
     if (isCancelled()) break;
@@ -139,7 +155,15 @@ export async function crawlSite(
     if (visited.has(normalized)) continue;
     visited.add(normalized);
 
-    const page = await fetchPage(normalized, headers);
+    let page = await fetchPage(normalized, currentHeaders);
+    if (page && extractLoginFormFromHtml(page.body, page.url) && reauthAttemptsRemaining > 0) {
+      reauthAttemptsRemaining--;
+      const newHeaders = await reauthenticate!();
+      if (newHeaders) {
+        currentHeaders = newHeaders;
+        page = await fetchPage(normalized, currentHeaders);
+      }
+    }
     if (page) {
       pages.push(page);
       onProgress(pages.length);
