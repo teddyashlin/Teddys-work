@@ -94,8 +94,6 @@ export class NativeEngine implements ScanEngine {
   }
 
   async authenticate(ctx: ScanEngineContext): Promise<void> {
-    const session = await establishSession(ctx.authConfig, ctx.targetUrl);
-    this.sessionHeaders = session.headers;
     if (ctx.authConfig.type === "none") {
       ctx.onProgress({
         step: "authenticate",
@@ -105,14 +103,55 @@ export class NativeEngine implements ScanEngine {
       });
       return;
     }
+
+    // Pass targetUrl as verifyUrl so establishSession actually re-checks the
+    // resulting cookie against the target, instead of just trusting that a
+    // login POST returning *some* Set-Cookie means it worked - a rejected
+    // login can still hand back a fresh anonymous/anti-forgery cookie, which
+    // would otherwise look identical to a real one here.
+    const session = await establishSession(ctx.authConfig, ctx.targetUrl);
+    this.sessionHeaders = session.headers;
+
+    if (ctx.authConfig.type !== "form") {
+      ctx.onProgress({
+        step: "authenticate",
+        percentComplete: 20,
+        message: `Authentication configured (${ctx.authConfig.type}).`,
+        level: "success",
+      });
+      return;
+    }
+
+    if (!session.headers.Cookie) {
+      ctx.onProgress({
+        step: "authenticate",
+        percentComplete: 20,
+        message:
+          "Could not log in: no login form was detected on the target URL, or the login request never returned a session cookie. " +
+          "Crawling will continue unauthenticated, so findings will mostly just reflect the logged-out/login page. See docs/ARCHITECTURE.md.",
+        level: "warn",
+      });
+      return;
+    }
+
+    if (session.verified === false) {
+      ctx.onProgress({
+        step: "authenticate",
+        percentComplete: 20,
+        message:
+          "Login was submitted and a cookie was returned, but re-checking the target URL afterward still shows a login page (or an unauthorized redirect) - " +
+          "the credentials may be wrong, or this login needs something the automatic form-login detector can't replicate (2FA, CAPTCHA, SSO, a JS-computed field). " +
+          "Crawling will continue with this cookie regardless, but expect findings to mostly reflect the unauthenticated/unauthorized page rather than real content.",
+        level: "warn",
+      });
+      return;
+    }
+
     ctx.onProgress({
       step: "authenticate",
       percentComplete: 20,
-      message:
-        ctx.authConfig.type === "form" && !session.headers.Cookie
-          ? "Could not establish an authenticated session - continuing unauthenticated. See docs/ARCHITECTURE.md."
-          : `Authentication configured (${ctx.authConfig.type}).`,
-      level: ctx.authConfig.type === "form" && !session.headers.Cookie ? "warn" : "success",
+      message: "Login verified - the site will now be crawled as an authenticated user.",
+      level: "success",
     });
   }
 
